@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <!-- linking google fonts for icons -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box" id="loginBox">
+            <div class="login-header">
+                <span class="material-symbols-rounded login-icon">cloud</span>
+                <h1>Welcome Back</h1>
+                <p>Sign in to access your weather dashboard</p>
+            </div>
+            <form class="login-form" id="loginForm">
+                <div class="input-group">
+                    <span class="material-symbols-rounded input-icon">person</span>
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <span class="material-symbols-rounded input-icon">lock</span>
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <div class="remember-forgot">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+                <button type="submit" class="login-button">
+                    <span class="material-symbols-rounded">login</span>
+                    Sign In
+                </button>
+            </form>
+            <div class="login-footer">
+                <p>Don't have an account? <a href="#" class="signup-link" id="showSignupBtn">Sign up</a></p>
+            </div>
+        </div>
+
+        <!-- Sign Up Page -->
+        <div class="login-box" id="signupBox" style="display: none;">
+            <div class="login-header">
+                <span class="material-symbols-rounded login-icon">cloud</span>
+                <h1>Create Account</h1>
+                <p>Join us and start tracking weather</p>
+            </div>
+            <form class="login-form" id="signupForm">
+                <div class="input-group">
+                    <span class="material-symbols-rounded input-icon">person</span>
+                    <input type="text" id="newUsername" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <span class="material-symbols-rounded input-icon">email</span>
+                    <input type="email" id="newEmail" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <span class="material-symbols-rounded input-icon">lock</span>
+                    <input type="password" id="newPassword" placeholder="Password" required minlength="6">
+                </div>
+                <div class="input-group">
+                    <span class="material-symbols-rounded input-icon">lock</span>
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                </div>
+                <div class="terms-checkbox">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="acceptTerms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#" class="terms-link">Terms & Conditions</a>
+                    </label>
+                </div>
+                <button type="submit" class="login-button">
+                    <span class="material-symbols-rounded">how_to_reg</span>
+                    Create Account
+                </button>
+            </form>
+            <div class="login-footer">
+                <p>Already have an account? <a href="#" class="signup-link" id="showLoginBtn">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Container (Hidden until logged in) -->
+    <div class="dashboard-container" id="dashboardContainer" style="display: none;">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-left">
+                <button class="back-button" id="backToDashboardBtn" style="display: none;">
+                    <span class="material-symbols-rounded">arrow_back</span>
+                </button>
+                <h1 class="title" id="pageTitle">Weather Dashboard</h1>
+            </div>
+            <div class="header-actions">
+                <button class="alert-settings-button" id="alertSettingsBtn">
+                    <span class="material-symbols-rounded">notifications</span>
+                    Alert Settings
+                </button>
+                <button class="refresh-button" id="refreshBtn">
+                    <span class="material-symbols-rounded">refresh</span>
+                    Refresh
+                </button>
+                <button class="logout-button" id="logoutBtn">
+                    <span class="material-symbols-rounded">logout</span>
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Add City Section (Dashboard Mode Only) -->
+        <div class="add-city-section" id="addCitySection">
+            <div class="search-wrapper">
+                <div class="input-wrapper">
+                    <span class="material-symbols-rounded">search</span>
+                    <input type="search" id="cityInput" placeholder="Enter city name" class="search-input"
+                        autocomplete="off">
+                    <div id="searchAutocomplete" class="search-autocomplete"></div>
+                </div>
+                <button class="add-button" id="addCityBtn">
+                    <span class="material-symbols-rounded">add</span>
+                    Add City
+                </button>
+            </div>
+            <button class="location-button" id="addCurrentLocationBtn">
+                <span class="material-symbols-rounded">my_location</span>
+                Add Current Location
+            </button>
+        </div>
+
+        <!-- No Cities Message -->
+        <div class="no-cities-message" id="noCitiesMessage">
+            <span class="material-symbols-rounded">location_city</span>
+            <p>No cities added yet</p>
+            <p class="sub-text">Search for a city above to start tracking weather</p>
+        </div>
+
+        <!-- Weather Cards Grid (Dashboard Mode) -->
+        <div class="weather-cards-grid" id="weatherCardsGrid">
+            <!-- City cards will be dynamically added here -->
+        </div>
+
+        <!-- Detailed Weather View (Single City Mode) -->
+        <div class="weather-section" id="detailedWeatherSection" style="display: none;">
+            <!-- Current Weather Card -->
+            <div class="current-weather-card">
+                <div class="current-weather">
+                    <img src="icons/clouds.svg" alt="" class="weather-icon" id="detailWeatherIcon">
+                    <h2 class="temperature" id="detailTemperature">00 <span>°C</span></h2>
+                    <p class="description" id="detailCondition">Weather Description</p>
+                    <p class="feels-like" id="detailFeelsLike">Feels like 00°C</p>
+                </div>
+            </div>
+
+            <!-- Hourly Weather Forecast -->
+            <div class="hourly-weather">
+                <h3 class="section-title">Hourly Forecast</h3>
+                <ul class="weather-list" id="hourlyWeatherList"></ul>
+            </div>
+
+            <!-- Weekly Forecast -->
+            <div class="weekly-forecast">
+                <h3 class="section-title">7-Day Forecast</h3>
+                <ul class="weekly-list" id="weeklyWeatherList"></ul>
+            </div>
+
+            <!-- Weather Details -->
+            <div class="weather-details">
+                <h3 class="section-title">Weather Details</h3>
+                <ul class="details-list" id="weatherDetailsList">
+                    <li class="detail-item">
+                        <span class="material-symbols-rounded detail-icon">water_drop</span>
+                        <span class="detail-label">Precipitation</span>
+                        <span class="detail-value" id="detailPrecipitation">0%</span>
+                    </li>
+                    <li class="detail-item">
+                        <span class="material-symbols-rounded detail-icon">air</span>
+                        <span class="detail-label">Wind</span>
+                        <span class="detail-value" id="detailWind">0 kph</span>
+                    </li>
+                    <li class="detail-item">
+                        <span class="material-symbols-rounded detail-icon">humidity_percentage</span>
+                        <span class="detail-label">Humidity</span>
+                        <span class="detail-value" id="detailHumidity">0%</span>
+                    </li>
+                    <li class="detail-item">
+                        <span class="material-symbols-rounded detail-icon">eco</span>
+                        <span class="detail-label">Air Quality</span>
+                        <span class="detail-value" id="detailAirQuality">Low pollution</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Smart Recommendations Section -->
+            <div class="recommendations-section" id="recommendationsSection">
+                <h3 class="section-title">Smart Recommendations</h3>
+
+                <!-- Clothing Recommendations -->
+                <div class="recommendation-card clothing-recommendation" id="clothingRecommendation">
+                    <div class="rec-header">
+                        <span class="material-symbols-rounded rec-icon">checkroom</span>
+                        <h4>What to Wear</h4>
+                    </div>
+                    <p class="rec-content" id="clothingContent">Loading recommendations...</p>
+                </div>
+
+                <!-- Outdoor Activity Recommendations -->
+                <div class="recommendation-card activity-recommendation" id="activityRecommendation">
+                    <div class="rec-header">
+                        <span class="material-symbols-rounded rec-icon">directions_run</span>
+                        <h4>Outdoor Activities</h4>
+                    </div>
+                    <p class="rec-content" id="activityContent">Loading recommendations...</p>
+                </div>
+
+                <!-- Health & Safety Recommendations -->
+                <div class="recommendation-card health-recommendation" id="healthRecommendation">
+                    <div class="rec-header">
+                        <span class="material-symbols-rounded rec-icon">health_and_safety</span>
+                        <h4>Health & Safety</h4>
+                    </div>
+                    <p class="rec-content" id="healthContent">Loading recommendations...</p>
+                </div>
+
+                <!-- Weather Alerts -->
+                <div class="recommendation-card alert-recommendation" id="alertRecommendation" style="display: none;">
+                    <div class="rec-header">
+                        <span class="material-symbols-rounded rec-icon">warning</span>
+                        <h4>Weather Alerts</h4>
+                    </div>
+                    <p class="rec-content" id="alertContent"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert Preferences Modal -->
+        <div class="modal-overlay" id="alertModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Alert Preferences</h2>
+                    <button class="modal-close-btn" id="closeAlertModal">
+                        <span class="material-symbols-rounded">close</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-subtitle">Customize which weather alerts you want to receive</p>
+
+                    <div class="preference-group">
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <span class="material-symbols-rounded preference-icon rain-icon">water_drop</span>
+                                <div>
+                                    <h4>Rain Alerts</h4>
+                                    <p>Get notified 1 hour before rain</p>
+                                </div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="rainAlertToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <span class="material-symbols-rounded preference-icon temp-icon">thermostat</span>
+                                <div>
+                                    <h4>High Temperature Alerts</h4>
+                                    <p>Alert when temperature exceeds threshold</p>
+                                </div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="highTempAlertToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <span class="preference-icon">🌡️</span>
+                                <div>
+                                    <h4>Temperature Threshold</h4>
+                                    <p>Alert when temperature goes above</p>
+                                </div>
+                            </div>
+                            <div class="threshold-input">
+                                <input type="number" id="tempThreshold" value="35" min="20" max="50">
+                                <span>°C</span>
+                            </div>
+                        </div>
+
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <span class="material-symbols-rounded preference-icon extreme-icon">warning</span>
+                                <div>
+                                    <h4>Extreme Weather Alerts</h4>
+                                    <p>Storms, tornadoes, hurricanes, floods</p>
+                                </div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="extremeWeatherToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <span class="material-symbols-rounded preference-icon cold-icon">ac_unit</span>
+                                <div>
+                                    <h4>Freezing Temperature Alerts</h4>
+                                    <p>Alert when temperature drops below freezing</p>
+                                </div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="freezingTempToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="preference-section">
+                        <h3>Notification Sound</h3>
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <span class="material-symbols-rounded preference-icon">volume_up</span>
+                                <div>
+                                    <h4>Sound</h4>
+                                    <p>Play sound for alerts</p>
+                                </div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="soundToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="preference-section">
+                        <h3>Location</h3>
+                        <button class="location-alert-button" id="enableLocationAlertBtn">
+                            <span class="material-symbols-rounded">my_location</span>
+                            Enable Location-based Alerts
+                        </button>
+                        <p class="location-status" id="locationStatus">Location not enabled</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="save-preferences-btn" id="savePreferencesBtn">
+                        <span class="material-symbols-rounded">save</span>
+                        Save Preferences
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification Container -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
